@@ -1,0 +1,417 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #1f6f3a;
+  --color-forest-dark: #14502a;
+  --color-forest-light: #2e9d52;
+  --color-christmas: #c62828;
+  --color-christmas-dark: #8e1b1b;
+  --color-snow: #f8fbff;
+  --color-cream: #fff1d6;
+  --color-cream-dark: #e8c99b;
+  --color-gold: #ffd23f;
+  --color-gold-dark: #d99a1a;
+  --color-ice: #8ecae6;
+  --color-ice-dark: #4a90c2;
+  --color-night: #0b1d3a;
+  --color-night-light: #1b3a6b;
+  --color-ink: #1b1f2e;
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: #0b1d3a;
+  color: #1b1f2e;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: auto;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/*
+ * Custom component classes live in the components layer so Tailwind utilities
+ * (fixed, sticky, p-*, etc.) can override them. Unlayered CSS would always win.
+ */
+@layer components {
+.font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+/* ---------- pixel rendering ---------- */
+.pixelated,
+.pixelated * {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ---------- pixel panel / border system ---------- */
+.px-panel {
+  position: relative;
+  background: var(--panel-bg, #fff1d6);
+  color: var(--panel-fg, #1b1f2e);
+  border: 4px solid #1b1f2e;
+  box-shadow:
+    inset 0 -4px 0 0 rgb(0 0 0 / 0.14),
+    inset 0 4px 0 0 rgb(255 255 255 / 0.55),
+    0 4px 0 0 #1b1f2e;
+  clip-path: polygon(
+    0 4px, 4px 4px, 4px 0,
+    calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
+  );
+}
+.px-panel-dark {
+  --panel-bg: #14502a;
+  --panel-fg: #fff1d6;
+}
+.px-panel-night {
+  --panel-bg: #12284d;
+  --panel-fg: #f8fbff;
+}
+.px-panel-snow {
+  --panel-bg: #f8fbff;
+}
+
+.px-btn {
+  --btn-bg: #c62828;
+  --btn-fg: #fff;
+  --btn-shade: #8e1b1b;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  text-transform: uppercase;
+  padding: 0.85rem 1.1rem;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 4px solid #1b1f2e;
+  box-shadow:
+    inset 0 -6px 0 0 var(--btn-shade),
+    inset 0 4px 0 0 rgb(255 255 255 / 0.35);
+  clip-path: polygon(
+    0 4px, 4px 4px, 4px 0,
+    calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
+  );
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.06s steps(2);
+  min-height: 2.75rem;
+}
+.px-btn:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+.px-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 -2px 0 0 var(--btn-shade),
+    inset 0 4px 0 0 rgb(255 255 255 / 0.25);
+}
+.px-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.6);
+}
+.px-btn-green { --btn-bg: #2e9d52; --btn-shade: #14502a; }
+.px-btn-red { --btn-bg: #c62828; --btn-shade: #8e1b1b; }
+.px-btn-gold { --btn-bg: #ffd23f; --btn-shade: #d99a1a; --btn-fg: #1b1f2e; }
+.px-btn-ice { --btn-bg: #8ecae6; --btn-shade: #4a90c2; --btn-fg: #1b1f2e; }
+.px-btn-cream { --btn-bg: #fff1d6; --btn-shade: #e8c99b; --btn-fg: #1b1f2e; }
+.px-btn-sm { font-size: 0.6rem; padding: 0.55rem 0.7rem; min-height: 2.25rem; }
+.px-btn-icon { padding: 0.45rem; min-height: 2.75rem; min-width: 2.75rem; }
+
+:focus-visible {
+  outline: 3px dashed #ffd23f;
+  outline-offset: 2px;
+}
+
+.px-input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.6rem 0.75rem;
+  background: #fff;
+  color: #1b1f2e;
+  border: 4px solid #1b1f2e;
+  box-shadow: inset 4px 4px 0 0 rgb(0 0 0 / 0.12);
+  border-radius: 0;
+}
+.px-input::placeholder {
+  color: #6b7280;
+}
+.px-label {
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  line-height: 1.6;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.px-chip {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.75rem;
+  background: #fff;
+  color: #1b1f2e;
+  border: 3px solid #1b1f2e;
+  box-shadow: 0 3px 0 0 #1b1f2e;
+  cursor: pointer;
+  min-height: 2.5rem;
+}
+.px-chip[aria-pressed="true"] {
+  background: #2e9d52;
+  color: #fff;
+}
+.px-chip:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #1b1f2e;
+}
+
+/* XP / progress bar */
+.px-bar {
+  height: 14px;
+  background: #0b1d3a;
+  border: 3px solid #1b1f2e;
+  position: relative;
+  overflow: hidden;
+}
+.px-bar > i {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #ffd23f 0 6px, #d99a1a 6px 8px);
+  transition: width 0.5s steps(8);
+}
+
+/* ---------- sprite sheet animation ---------- */
+.sprite-clip {
+  overflow: hidden;
+  position: relative;
+  flex: none;
+}
+.sprite-sheet {
+  display: block;
+  animation: sprite-sheet var(--dur, 0.8s) steps(var(--frames, 2)) infinite;
+}
+@keyframes sprite-sheet {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* ---------- scene animations ---------- */
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+.anim-bob { animation: bob 1.2s steps(2) infinite; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+.anim-twinkle { animation: twinkle var(--t, 2s) steps(2) infinite; animation-delay: var(--d, 0s); }
+
+@keyframes window-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.12; }
+}
+.anim-glow { animation: window-glow 3s steps(3) infinite; animation-delay: var(--d, 0s); }
+
+@keyframes smoke {
+  0% { transform: translate(0, 0); opacity: 0.9; }
+  100% { transform: translate(8px, -22px); opacity: 0; }
+}
+.anim-smoke { animation: smoke 3.2s steps(8) infinite; animation-delay: var(--d, 0s); }
+
+@keyframes bulb {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.anim-bulb { animation: bulb 1.4s steps(2) infinite; animation-delay: var(--d, 0s); }
+
+@keyframes shooting {
+  0% { transform: translate(0, 0); opacity: 0; }
+  4% { opacity: 1; }
+  14% { transform: translate(-70px, 38px); opacity: 0; }
+  100% { transform: translate(-70px, 38px); opacity: 0; }
+}
+.anim-shooting { animation: shooting var(--t, 11s) linear infinite; animation-delay: var(--d, 3s); }
+
+@keyframes sleigh {
+  0% { transform: translateX(-60px) translateY(0); }
+  50% { transform: translateX(150px) translateY(-6px); }
+  100% { transform: translateX(340px) translateY(0); }
+}
+.anim-sleigh { animation: sleigh 26s steps(130) infinite; animation-delay: -9s; }
+
+@keyframes hoho {
+  0%, 55% { opacity: 0; }
+  60%, 85% { opacity: 1; }
+  90%, 100% { opacity: 0; }
+}
+.anim-hoho { animation: hoho 6s steps(1) infinite; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.anim-float { animation: float-y 1.6s steps(4) infinite; }
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+.anim-wiggle { animation: wiggle 0.9s steps(4) infinite; }
+
+@keyframes hop {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-5px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(-3px); }
+}
+.anim-hop { animation: hop 0.5s steps(4) 1; }
+.anim-wiggle-once { animation: wiggle 0.5s steps(4) 2; }
+@keyframes aurora {
+  0%, 100% { opacity: 0.35; transform: translateX(0); }
+  50% { opacity: 0.7; transform: translateX(6px); }
+}
+.anim-aurora { animation: aurora 6s steps(6) infinite; }
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgb(255 210 63 / 0)); }
+  50% { filter: drop-shadow(0 0 8px rgb(255 210 63 / 0.9)); }
+}
+.anim-pulse { animation: pulse-glow 1.4s steps(4) infinite; }
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.anim-spin { animation: spin-slow 4s steps(16) infinite; }
+
+@keyframes belt {
+  from { background-position: 0 0; }
+  to { background-position: 16px 0; }
+}
+.anim-belt { animation: belt 0.6s steps(4) infinite; }
+
+@keyframes blink-caret {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.anim-caret { animation: blink-caret 0.9s steps(1) infinite; }
+
+/* snowfall */
+@keyframes snow-fall {
+  from { transform: translate3d(0, -8px, 0); }
+  to { transform: translate3d(var(--drift, 20px), var(--fall, 105vh), 0); }
+}
+.snowflake {
+  position: absolute;
+  top: 0;
+  background: #fff;
+  animation: snow-fall var(--dur, 10s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.06) 0 1px, transparent 1px 3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite-sheet,
+  .anim-bob,
+  .anim-twinkle,
+  .anim-glow,
+  .anim-smoke,
+  .anim-bulb,
+  .anim-shooting,
+  .anim-sleigh,
+  .anim-float,
+  .anim-wiggle,
+  .anim-hop,
+  .anim-wiggle-once,
+  .anim-aurora,
+  .anim-pulse,
+  .anim-spin,
+  .anim-belt,
+  .anim-caret {
+    animation: none !important;
+  }
+  .anim-hoho { animation: none !important; opacity: 1; }
+  .anim-smoke, .anim-shooting { opacity: 0; }
+  .snow-layer { display: none; }
+  .px-btn, .px-bar > i { transition: none; }
+}
+
+.sr-only-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- snow globe ---------- */
+/* Outer span falls (or rises); inner span loops sideways so flakes swirl like a mixed snow globe. */
+@keyframes globe-fall {
+  from { transform: translate3d(0, -6%, 0); }
+  to { transform: translate3d(0, var(--fall, 400px), 0); }
+}
+@keyframes globe-swirl {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(var(--amp, 14px), calc(var(--amp, 14px) * -0.6)); }
+  50% { transform: translate(0, 0); }
+  75% { transform: translate(calc(var(--amp, 14px) * -1), calc(var(--amp, 14px) * 0.6)); }
+  100% { transform: translate(0, 0); }
+}
+.globe-flake {
+  position: absolute;
+  top: 0;
+  animation: globe-fall var(--dur, 12s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  animation-direction: var(--dir, normal);
+}
+.globe-flake > i {
+  display: block;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(142 202 230 / 0.35);
+  animation: globe-swirl var(--swirl, 3s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes globe-wobble {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-4deg); }
+  40% { transform: rotate(4deg); }
+  60% { transform: rotate(-2deg); }
+  80% { transform: rotate(2deg); }
+}
+.anim-globe-wobble { animation: globe-wobble 0.6s steps(10); }
+
+@media (prefers-reduced-motion: reduce) {
+  .globe-flake,
+  .globe-flake > i,
+  .anim-globe-wobble {
+    animation: none !important;
+  }
+  /* Show still flakes scattered through the globe instead of a moving flurry. */
+  .globe-flake { top: var(--top, 50%); }
+}
+}

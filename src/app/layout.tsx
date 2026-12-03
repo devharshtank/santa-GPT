@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     description: "Visit Santa's village and let his AI workshop find a thoughtful gift within your budget.",
   },
   robots: { index: true, follow: true },
-  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined },
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "kcFs2WB6bKfUVF88O-IhUky15kQNNV-UE7MB8ghoNsQ" },
 };
 
 export const viewport: Viewport = {

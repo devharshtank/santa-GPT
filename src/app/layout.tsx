@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource/press-start-2p";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { siteUrl } from "@/lib/site";
 
 
@@ -43,7 +44,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="min-h-dvh bg-night antialiased">{children}</body>
+      <body className="min-h-dvh bg-night antialiased">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

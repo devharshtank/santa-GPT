@@ -5,6 +5,7 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import { callApi } from "@/lib/client";
 import { ACHIEVEMENTS, levelOf, type Stats } from "@/lib/game/achievements";
 import { SANTA_APPROVALS, type Phase } from "@/lib/game/catalog";
+import { trackEvent } from "@/lib/analytics";
 import { setAudioPrefs, sfx } from "@/lib/game/audio";
 import { buildProfile, profileKey, type Budget, type Recipient } from "@/lib/game/profile";
 import { giftIdeaSchema, giftCombinationSchema, type ChatTurn, type GiftCombination, type GiftIdea } from "@/lib/schemas";
@@ -291,7 +292,8 @@ export const useGame = create<GameState>()(
             if (kind === "surprise" || kind === "different" || kind === "refine") stats.creative += 1;
             if (fresh && st.description.trim().length >= 20 && st.interests.length + st.personalities.length >= 3) stats.thoughtful += 1;
             patch.stats = stats;
-            set(patch);
+                        set(patch);
+            trackEvent("gifts_generated", kind);
             sfx("confirm");
             if (fresh) get().completeQuest(4);
             checkBadges();
@@ -307,7 +309,8 @@ export const useGame = create<GameState>()(
           const s = get();
           if (s.opened.includes(id)) return;
           set({ opened: [...s.opened, id], stats: { ...s.stats, opened: s.stats.opened + 1 } });
-          sfx("open");
+                    sfx("open");
+          trackEvent("gift_opened");
           reward(10, 2);
           get().pushToast(SANTA_APPROVALS[Math.floor(Math.random() * SANTA_APPROVALS.length)], "santa");
           checkBadges();

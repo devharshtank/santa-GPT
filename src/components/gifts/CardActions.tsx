@@ -2,6 +2,7 @@
 import { Download, Printer, Share2 } from "lucide-react";
 import { useState, type RefObject } from "react";
 import { PixelButton } from "@/components/game/PixelButton";
+import { trackEvent } from "@/lib/analytics";
 
 /** Opens the card image in a clean window and starts the browser print dialog. */
 function printImage(dataUrl: string): boolean {
@@ -46,6 +47,7 @@ export function CardActions({
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setStatus("Card saved as an image.");
+    trackEvent("card_shared", `${shareTitle} (download)`);
   }
 
   async function share() {
@@ -56,9 +58,11 @@ export function CardActions({
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file], title: shareTitle, text: shareText });
         setStatus("Shared!");
+        trackEvent("card_shared", shareTitle);
       } else if (navigator.share) {
         await navigator.share({ title: shareTitle, text: shareText });
         setStatus("Shared!");
+        trackEvent("card_shared", shareTitle);
       } else {
         await navigator.clipboard.writeText(shareText);
         setStatus("Copied the text to your clipboard. Use Download for the image.");

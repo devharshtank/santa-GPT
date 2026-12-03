@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DECORATIONS, levelOf } from "@/lib/game/achievements";
 import type { Phase } from "@/lib/game/catalog";
+import { trackEvent } from "@/lib/analytics";
 import { setAudioPrefs, sfx } from "@/lib/game/audio";
 import { useGame } from "@/store/game";
 import { GiftInventory } from "../gifts/GiftInventory";
@@ -113,7 +114,10 @@ export default function GameApp() {
                 <ChristmasVillage
                   decor={decor}
                   resumePhase={resumePhase}
-                  onStart={() => go("recipient", newQuest)}
+                  onStart={() => {
+                    trackEvent("quest_started");
+                    go("recipient", newQuest);
+                  }}
                   onContinue={() => resumePhase && go(resumePhase)}
                 />
               )}

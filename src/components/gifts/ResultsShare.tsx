@@ -26,7 +26,7 @@ function render(canvas: HTMLCanvasElement, gifts: GiftIdea[], headline: string, 
   ctx.fillStyle = "#f8fbff";
   ctx.fillRect(0, 300, W, H - 300);
   drawSprite(ctx, santa, 40, 70, 8, 0);
-  drawSprite(ctx, sparkle, 170, 80, 6, 1);
+  drawSprite(ctx, sparkle, 148, 70, 5, 1);
   drawSprite(ctx, sparkle, W - 70, 60, 5, 0);
   // title
   ctx.textBaseline = "top";
@@ -59,13 +59,13 @@ function render(canvas: HTMLCanvasElement, gifts: GiftIdea[], headline: string, 
     ctx.font = "22px 'Press Start 2P', monospace";
     ctx.fillText(String(i + 1), px + 22, y + 26);
     ctx.fillStyle = "#1b1f2e";
-    ctx.font = "bold 30px system-ui, sans-serif";
+    ctx.font = "bold 28px system-ui, sans-serif";
     const lines = wrap(ctx, g.giftName, pw - 130, 2);
-    lines.forEach((l, j) => ctx.fillText(l, px + 80, y + 14 + j * 36));
+    lines.forEach((l, j) => ctx.fillText(l, px + 80, y + 10 + j * 32));
     if (showPrices) {
       ctx.fillStyle = "#1f6f3a";
       ctx.font = "bold 24px system-ui, sans-serif";
-      ctx.fillText(`about ${inr(g.estimatedPriceMin)} – ${inr(g.estimatedPriceMax)}`, px + 80, y + 18 + lines.length * 36);
+      ctx.fillText(`about ${inr(g.estimatedPriceMin)} – ${inr(g.estimatedPriceMax)}`, px + 80, y + 14 + lines.length * 32);
     }
   });
   ctx.fillStyle = "#1b1f2e";
@@ -73,7 +73,7 @@ function render(canvas: HTMLCanvasElement, gifts: GiftIdea[], headline: string, 
   ctx.fillText("SANTA GPT", px, H - 52);
   ctx.fillStyle = "#c62828";
   ctx.font = "12px 'Press Start 2P', monospace";
-  ctx.fillText("AI-GENERATED IDEAS, PRICES ARE ESTIMATES", px + 250, H - 46);
+  ctx.fillText("AI IDEAS, ESTIMATED PRICES", px + 280, H - 46);
 }
 
 /** Button and dialog that make one shareable image of the top gift picks. No recipient details are drawn. */

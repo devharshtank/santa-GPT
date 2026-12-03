@@ -137,14 +137,16 @@ export default function GameApp() {
             </button>
           )}
           {COFFEE_URL && (
+            <div className="mt-3">
             <a
               href={COFFEE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-pixel mt-3 inline-block text-[0.5rem] text-gold underline-offset-4 hover:underline"
+              className="font-pixel inline-block text-[0.5rem] text-gold underline-offset-4 hover:underline"
             >
               BUY ME A COFFEE
             </a>
+            </div>
           )}
           <p className="mt-2 px-4 text-xs text-ice/70">Gift ideas are AI-generated suggestions with estimated prices. Always check details before buying.</p>
         </footer>

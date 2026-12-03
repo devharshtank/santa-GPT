@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { DECORATIONS, levelOf } from "@/lib/game/achievements";
 import type { Phase } from "@/lib/game/catalog";
 import { trackEvent } from "@/lib/analytics";
+import { COFFEE_URL } from "@/lib/site";
 import { setAudioPrefs, sfx } from "@/lib/game/audio";
 import { useGame } from "@/store/game";
 import { GiftInventory } from "../gifts/GiftInventory";
@@ -135,9 +136,9 @@ export default function GameApp() {
               RETURN TO SANTA&apos;S VILLAGE
             </button>
           )}
-          {process.env.NEXT_PUBLIC_BUYMEACOFFEE_URL && (
+          {COFFEE_URL && (
             <a
-              href={process.env.NEXT_PUBLIC_BUYMEACOFFEE_URL}
+              href={COFFEE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="font-pixel mt-3 inline-block text-[0.5rem] text-gold underline-offset-4 hover:underline"

@@ -4,8 +4,8 @@ import { ElfCharacter } from "@/components/village/ElfCharacter";
 import { Sprite } from "@/components/game/Sprite";
 import { PixelButton } from "@/components/game/PixelButton";
 import { cup } from "@/lib/pixel/sprites";
+import { COFFEE_URL } from "@/lib/site";
 
-const COFFEE_URL = process.env.NEXT_PUBLIC_BUYMEACOFFEE_URL;
 const COFFEE_PALETTE = { G: "#7a4a2a", g: "#9a6339", D: "#4e2e19", R: "#ffd23f" };
 
 /** Optional support NPC. Never gates features and never grants rewards. */
